@@ -25,7 +25,7 @@ Fingerprints must match exactly. Stop if different.
 Set project `.env`:
 
 ```dotenv
-DEPLOY_CDN=https://player.tinyapps.download
+DEPLOY_CDN=https://player.yicoyico.top
 DEPLOY_HOST=192.168.2.197
 DEPLOY_USER=cvp-deploy
 DEPLOY_KEY=C:\Users\YOUR_USER\.ssh\cvp_deploy
@@ -83,6 +83,6 @@ pwsh ./deploy/new-server/promote-existing.ps1 $version
 
 ## Confirm Tunnel hostname
 
-Follow [Cloudflare Tunnel](02-cloudflare.md). Confirm `player.tinyapps.download` belongs to the Tunnel and targets `http://127.0.0.1:8080`. Do not create an `A` record for the VM.
+Follow [Cloudflare Tunnel](02-cloudflare.md). Confirm `player.yicoyico.top` belongs to the Tunnel and targets `http://127.0.0.1:8080`. Do not create an `A` record for the VM.
 
 Continue with public verification.

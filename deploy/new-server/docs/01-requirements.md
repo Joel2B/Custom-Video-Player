@@ -20,9 +20,9 @@ Do not forward ports `22`, `80`, `443`, or `8080` through the router. Do not ins
 Required access:
 
 ```text
-Cloudflare account controlling tinyapps.download
+Cloudflare account controlling yicoyico.top
 Cloudflare Tunnel registered on the VM by token
-Public hostname player.tinyapps.download
+Public hostname player.yicoyico.top
 Tunnel service http://127.0.0.1:8080
 ```
 

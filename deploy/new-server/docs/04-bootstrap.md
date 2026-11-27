@@ -52,7 +52,7 @@ Then run:
 
 ```bash
 sudo bash /root/cvp-setup/new-server/bootstrap.sh \
-  --domain player.tinyapps.download \
+  --domain player.yicoyico.top \
   --public-key /root/cvp-setup/cvp_deploy.pub \
   --ssh-source 192.168.2.0/24
 ```

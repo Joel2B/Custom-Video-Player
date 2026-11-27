@@ -6,7 +6,7 @@ Execute on the VM:
 
 ```bash
 sudo bash /root/cvp-setup/new-server/verify.sh \
-  --domain player.tinyapps.download \
+  --domain player.yicoyico.top \
   --ssh-source 192.168.2.0/24
 ```
 
@@ -21,10 +21,10 @@ Server verification passed.
 Execute in Windows PowerShell after the Tunnel hostname is active:
 
 ```powershell
-curl.exe -fsSI https://player.tinyapps.download/v1/current/player.min.js
-curl.exe -fsSI https://player.tinyapps.download/v1/stable/player.min.js
-curl.exe -fsSI https://player.tinyapps.download/v1/versions/2.2.0/player.min.js
-curl.exe -sSI https://player.tinyapps.download/v1/versions/999.0.0/player.min.js
+curl.exe -fsSI https://player.yicoyico.top/v1/current/player.min.js
+curl.exe -fsSI https://player.yicoyico.top/v1/stable/player.min.js
+curl.exe -fsSI https://player.yicoyico.top/v1/versions/2.2.0/player.min.js
+curl.exe -sSI https://player.yicoyico.top/v1/versions/999.0.0/player.min.js
 ```
 
 Expected `current`:
@@ -65,7 +65,7 @@ Replace `2.2.0` with package version when different.
 
 ```powershell
 $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-$metadata = Invoke-RestMethod "https://player.tinyapps.download/v1/versions/$version/release.json"
+$metadata = Invoke-RestMethod "https://player.yicoyico.top/v1/versions/$version/release.json"
 $bundle = Join-Path $env:TEMP "cvp-$version-player.min.js"
 Invoke-WebRequest $metadata.url -OutFile $bundle
 $actualSha = (Get-FileHash $bundle -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -91,9 +91,9 @@ if (-not (Test-NetConnection 192.168.2.197 -Port 22 -InformationLevel Quiet)) { 
 foreach ($port in 80, 443, 8080) {
   if (Test-NetConnection 192.168.2.197 -Port $port -InformationLevel Quiet) { throw "Unexpected LAN listener: $port" }
 }
-curl.exe -fsSI https://player.tinyapps.download/v1/current/player.min.js
+curl.exe -fsSI https://player.yicoyico.top/v1/current/player.min.js
 if ($LASTEXITCODE -ne 0) { throw 'Current CDN endpoint failed' }
-curl.exe -fsSI https://player.tinyapps.download/v1/stable/player.min.js
+curl.exe -fsSI https://player.yicoyico.top/v1/stable/player.min.js
 if ($LASTEXITCODE -ne 0) { throw 'Stable CDN endpoint failed' }
 ```
 

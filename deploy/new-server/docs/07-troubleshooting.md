@@ -39,7 +39,7 @@ Cloudflare reaches the VM, but `cloudflared` cannot reach Nginx. Check:
 sudo systemctl status cloudflared nginx --no-pager
 sudo nginx -t
 sudo ss -ltnp
-curl -I -H 'Host: player.tinyapps.download' http://127.0.0.1:8080/
+curl -I -H 'Host: player.yicoyico.top' http://127.0.0.1:8080/
 sudo journalctl -u cloudflared -n 100 --no-pager
 sudo journalctl -u nginx -n 100 --no-pager
 ```
@@ -74,7 +74,7 @@ Do not delete active configuration. Publisher restores previous configuration if
 
 ```bash
 sudo bash /root/cvp-setup/new-server/verify.sh \
-  --domain player.tinyapps.download \
+  --domain player.yicoyico.top \
   --ssh-source 192.168.2.0/24
 ```
 

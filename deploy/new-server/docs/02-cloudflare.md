@@ -25,7 +25,7 @@ sudo systemctl is-active cloudflared
 In Cloudflare Zero Trust Dashboard, add this public hostname to the Tunnel:
 
 ```text
-Hostname: player.tinyapps.download
+Hostname: player.yicoyico.top
 Type: HTTP
 URL: 127.0.0.1:8080
 ```

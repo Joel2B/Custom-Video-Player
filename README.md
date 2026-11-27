@@ -29,9 +29,9 @@ Mobile
 
 ## Demo
 
-[Custom Video Player](https://player-demo.tinyapps.download/)
+[Custom Video Player](https://player-demo.yicoyico.top/)
 
-[E2E cases](https://player.tinyapps.download/)
+[E2E cases](https://player.yicoyico.top/)
 
 ## Setup
 
@@ -61,7 +61,7 @@ Mobile
       <source src="https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8" type="application/x-mpegURL" />
     </video>
     <!-- QA channel: accepts automatic updates from every deployed commit. -->
-    <script src="https://player.tinyapps.download/v1/current/player.min.js"></script>
+    <script src="https://player.yicoyico.top/v1/current/player.min.js"></script>
     <script>
       const options = {
         layoutControls: {
@@ -154,7 +154,7 @@ npm run test:deploy
 Every clean commit deployment updates the uncached `current` channel. Use it for demos and QA that explicitly accept automatic updates:
 
 ```html
-<script src="https://player.tinyapps.download/v1/current/player.min.js"></script>
+<script src="https://player.yicoyico.top/v1/current/player.min.js"></script>
 ```
 
 The `current` URL redirects to a deployment-specific URL containing its SHA-256 digest. Current builds expose the package version plus their commit, for example `2.2.0+b626634`.
@@ -166,7 +166,7 @@ npm run deploy:testing
 ```
 
 ```html
-<script src="https://player.tinyapps.download/v1/testing/player.min.js"></script>
+<script src="https://player.yicoyico.top/v1/testing/player.min.js"></script>
 ```
 
 `testing` accepts staged, unstaged, and build-referenced untracked files. It is mutable, uncached, public, marked dirty in release metadata, and cannot be promoted. Do not include secrets or private code. Each command also prints an immutable deployment URL containing the bundle SHA-256.
@@ -174,10 +174,10 @@ npm run deploy:testing
 Published browser test cases are available from the CDN root. Each mutable test channel redirects to the exact deployment that produced its player and fixtures:
 
 ```text
-https://player.tinyapps.download/
-https://player.tinyapps.download/tests/stable/
-https://player.tinyapps.download/tests/current/
-https://player.tinyapps.download/tests/testing/
+https://player.yicoyico.top/
+https://player.yicoyico.top/tests/stable/
+https://player.yicoyico.top/tests/current/
+https://player.yicoyico.top/tests/testing/
 ```
 
 Stable tests move only during promotion, current tests move with clean deployments, and testing tests move with local worktree deployments. Deployment-specific test URLs are cached but excluded from search indexing.
@@ -192,7 +192,7 @@ Production integrations should pin the immutable version URL and SRI printed by 
 
 ```html
 <script
-  src="https://player.tinyapps.download/v1/versions/2.2.0/player.min.js"
+  src="https://player.yicoyico.top/v1/versions/2.2.0/player.min.js"
   integrity="sha384-RELEASE_DIGEST"
   crossorigin="anonymous"
 ></script>
@@ -210,7 +210,7 @@ npm run deploy
 
 Required `.env` values are documented in `.env.example`. Deploy uses locked dependencies without lifecycle scripts, builds production CDN and E2E artifacts, validates ZIP entries and SHA-256, acquires local and remote locks, and keeps a persistent rollback transaction until Nginx reload succeeds. Public E2E builds omit source maps.
 
-Production runs on an Ubuntu VM. Windows deploys over SSH to its fixed LAN address through the restricted `cvp-deploy` account. Cloudflare Tunnel publishes `player.tinyapps.download` to loopback-only Nginx at `http://127.0.0.1:8080`; no web port is exposed on the LAN or Internet. Setup and recovery instructions live in [`deploy/new-server/README.md`](deploy/new-server/README.md).
+Production runs on an Ubuntu VM. Windows deploys over SSH to its fixed LAN address through the restricted `cvp-deploy` account. Cloudflare Tunnel publishes `player.yicoyico.top` to loopback-only Nginx at `http://127.0.0.1:8080`; no web port is exposed on the LAN or Internet. Setup and recovery instructions live in [`deploy/new-server/README.md`](deploy/new-server/README.md).
 
 The forced SSH command accepts deployment packages over standard input and exposes no shell, forwarding, PTY, or unrestricted `sudo`. Published releases and activation helpers remain root-owned.
 
